@@ -8,6 +8,14 @@
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" tools:node="remove" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO"  tools:node="remove" />
 
+    <uses-feature
+        android:name="android.hardware.screen.landscape"
+        android:required="false" />
+
+    <uses-feature
+        android:name="android.hardware.screen.portrait"
+        android:required="false" />
+
     <!-- 覆盖 autofocus 为非必需 -->
     <uses-feature
         android:name="android.hardware.camera.autofocus"
