@@ -10,7 +10,7 @@ agp = "8.9.1"
 rootbeer-lib = "0.1.2"
 
 # ============== SDK Version ==============
-reoqoo-sdk = "iptime-release-01.14.07"
+reoqoo-sdk = "iptime-release-01.14.08"
 
 # ============== AndroidX Versions ==============
 kotlin-core = "1.16.0"
