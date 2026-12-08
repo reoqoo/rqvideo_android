@@ -20,5 +20,4 @@ interface IReoqooSdkService {
      * 初始化网络请求库
      */
     fun initAccountMgr()
-
 }

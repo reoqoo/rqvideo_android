@@ -346,7 +346,6 @@ class LoginFragment : ABaseMVVMDBFragment<AccountFragmentLoginBinding, LoginFrgV
             }
         }
 
-
         // 显示登录限制弹窗
         mFgViewModel.showLoginLimitDialog.observe(this) { dialogData ->
             GwellLogUtils.i(TAG, "showLoginLimitDialog dialogData $dialogData")

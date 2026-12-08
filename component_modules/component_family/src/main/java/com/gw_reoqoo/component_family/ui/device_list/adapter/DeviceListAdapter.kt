@@ -207,6 +207,6 @@ class DeviceListAdapter(
                 old.online == new.online &&
                 old.powerOn == new.powerOn &&
                 checkCloudOn?.invoke(old.deviceId) == checkCloudOn?.invoke(new.deviceId)
-
+        
     }
 }

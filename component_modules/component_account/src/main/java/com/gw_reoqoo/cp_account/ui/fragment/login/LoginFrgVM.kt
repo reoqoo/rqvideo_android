@@ -165,7 +165,7 @@ class LoginFrgVM @Inject constructor(
                         HttpErrorCode.ERROR_10902016 -> {
                             GwellLogUtils.e(TAG, "login: ERROR_10902016 message: ${throwable?.message}")
                             throwable?.message?.let { message ->
-                                // 从 throwable 中解析 HttpResp<LoginRestrictionBean> 数据
+                            // 从 throwable 中解析 HttpResp<LoginRestrictionBean> 数据
                                 val restrictionBean = parseLoginRestrictionBean(message)
                                 restrictionBean?.let { bean ->
                                     _showLoginLimitDialog.postValue(bean)

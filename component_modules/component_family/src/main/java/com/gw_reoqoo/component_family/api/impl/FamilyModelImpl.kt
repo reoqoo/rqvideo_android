@@ -249,7 +249,7 @@ class FamilyModelImpl @Inject constructor(
                     }
                 }
             }
-
+            
             awaitClose { cancel() }
         }
     }
