@@ -9,6 +9,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModel
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.gw.cp_config_net.api.interfaces.DevShareConstant
 import com.gw_reoqoo.component_device_share.R
 import com.gw_reoqoo.component_device_share.ui.qrcode_activity.adapter.RecentlySharedAdapter
 import com.gw_reoqoo.component_device_share.ui.qrcode_activity.vm.QRCodeShareVM

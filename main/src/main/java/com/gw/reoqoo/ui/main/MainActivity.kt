@@ -14,7 +14,6 @@ import com.google.android.material.tabs.TabLayout
 import com.gw.component_debug.api.interfaces.IAppEvnApi
 import com.gw.component_plugin_service.api.IPluginManager
 import com.gw.component_push.api.interfaces.IPushApi
-import com.gw.cp_config.api.IAppParamApi
 import com.gw_reoqoo.house_watch.receivers.api.INetworkStatusApi
 import com.gw_reoqoo.lib_base_architecture.ToolBarLoadStrategy
 import com.gw_reoqoo.lib_base_architecture.view.ABaseMVVMDBActivity
@@ -77,7 +76,7 @@ class MainActivity : ABaseMVVMDBActivity<AppActivityMainBinding, MainVM>() {
             addContentView(img, params)
         }
     }
-
+    
     override fun initData(savedInstanceState: Bundle?) {
         super.initData(savedInstanceState)
         // 启动监听网络状态的广播
@@ -107,7 +106,7 @@ class MainActivity : ABaseMVVMDBActivity<AppActivityMainBinding, MainVM>() {
     }
 
     override fun onViewLoadFinish() {
-        setStatusBarColor(mLight = true)
+         setStatusBarColor(mLight = true)
     }
 
     override fun onBackPressed() {

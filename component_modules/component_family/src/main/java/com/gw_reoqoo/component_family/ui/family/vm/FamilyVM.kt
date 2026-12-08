@@ -5,7 +5,6 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.asFlow
-import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewModelScope
 import com.gw.component_debug.api.interfaces.IShakeApi
 import com.gw_reoqoo.component_family.api.interfaces.IGuideDataStore
@@ -27,8 +26,6 @@ import com.gw.cp_msg.entity.http.NoticeEntity
 import com.gw.lib_http.entities.DeviceHistoryBean
 import com.gw.lib_plugin_service.constant.PluginCodeConstants
 import com.gw_reoqoo.component_family.api.interfaces.FamilyModeApi
-import com.gw_reoqoo.component_family.services.DeviceStatusServices
-import com.gw_reoqoo.component_family.services.DeviceStatusServices.Companion
 import com.gw_reoqoo.lib_base_architecture.vm.ABaseVM
 import com.gw_reoqoo.lib_http.entities.MessageBean
 import com.gw_reoqoo.lib_http.entities.MessageStatus

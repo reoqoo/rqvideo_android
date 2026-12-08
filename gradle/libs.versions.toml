@@ -10,7 +10,7 @@ agp = "8.9.1"
 rootbeer-lib = "0.1.2"
 
 # ============== SDK Version ==============
-reoqoo-sdk = "iptime-release-1.13.07"
+reoqoo-sdk = "iptime-release-01.14.07"
 
 # ============== AndroidX Versions ==============
 kotlin-core = "1.16.0"
@@ -114,7 +114,7 @@ gw-cloud-player = { module = "com.gwell:cloud_player", version.ref = "gw-player"
 gw-base-crash = { module = "com.gwell:base_crash", version.ref = "gw-crash" }
 gw-base-lifecycle = { module = "com.gwell:base_lifecycle", version.ref = "gw-base-lifecycle" }
 gw-base-statistics = { module = "com.gwell:base_statistics", version.ref = "gw-statistics" }
-gw-txtraevoip = { module = "com.gwell :txtraevoip", version.ref = "txtraevoip" }
+gw-txtraevoip = { module = "com.gwell:txtraevoip", version.ref = "txtraevoip" }
 gw-push-google = { module = "com.gwell.lib_gpush:version_google_brand", version.ref = "gw-push" }
 
 # ============== 第三方开源库 ==============
@@ -172,6 +172,7 @@ reoqoo-component-config-net =            { group = "com.reoqoo.gw_plugin_hub", n
 reoqoo-component-config-net-api =        { group = "com.reoqoo.gw_plugin_hub", name = "component_config_net_api",        version.ref = "reoqoo-sdk" }
 reoqoo-component-app-setting =           { group = "com.reoqoo.gw_plugin_hub", name = "component_app_setting",           version.ref = "reoqoo-sdk" }
 reoqoo-component-app-setting-api =       { group = "com.reoqoo.gw_plugin_hub", name = "component_app_setting_api",       version.ref = "reoqoo-sdk" }
+reoqoo-component-album-api =             { group = "com.reoqoo.gw_plugin_hub", name = "component_album_api",             version.ref = "reoqoo-sdk" }
 
 # ============== Gradle Build 插件 classpath（供 legacy apply plugin 的子项目继承） ==============
 android-gradle-plugin =            { group = "com.android.tools.build", name = "gradle",                                version.ref = "agp" }

@@ -4,4 +4,6 @@ dependencies {
      * json数据解析
      */
     compileOnly(libs.moshi.kotlin)
+
+    compileOnly(libs.reoqoo.lib.http)
 }

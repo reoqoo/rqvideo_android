@@ -509,7 +509,7 @@
     <string name="AA0649">Remove all</string>
     <string name="AA0650">Are you sure you want to remove all?</string>
     <string name="AA0651">Premium Services</string>
-    <string name="AA0652">Data</string>
+    <string name="AA0652">Connectivity</string>
     <string name="AA0653">My Orders</string>
     <string name="AA0654">My Coupons</string>
     <string name="AA0656">Offline, upgrade unavailable</string>
@@ -551,5 +551,6 @@
     <string name="AA0238">Are you sure to delete this record?</string>
     <string name="AA0239">Are you sure to delete %s records?</string>
     <string name="AA0727">Loading…</string>
+    <string name="AA0728">Content invalid. Please revise and try again.</string>
     <string name="AA2919">Crying Detection</string>
 </resources>

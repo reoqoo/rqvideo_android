@@ -46,8 +46,8 @@
     <string name="AA0056">카메라 삭제</string>
     <string name="AA0058">확인</string>
     <string name="AA0059">취소</string>
-    <string name="AA0060">카메라 삭제</string>
-    <string name="AA0061">카메라를 삭제하시겠습니까?</string>
+    <string name="AA0060">프라이버시 모드를 켜시겠습니까?</string>
+    <string name="AA0061">프라이버시 모드를 해제하시겠습니까?</string>
     <string name="AA0062">카메라 본체의 QR코드를 스캔하여 추가하기</string>
     <string name="AA0063">손전등</string>
     <string name="AA0064">앨범</string>
@@ -406,7 +406,7 @@
     <string name="AA0498">사용안내 동영상</string>
     <string name="AA0499">현재 APP 버전이 너무 낮아서 이 카메라와 호환되지 않습니다.</string>
     <string name="AA0501">시나리오</string>
-    <string name="AA0502">전원 끄기</string>
+    <string name="AA0502">프라이버시 모드 사용 중</string>
     <string name="AA0503">펼치기</string>
     <string name="AA0504">닫기</string>
     <string name="AA0507">타입: %s</string>
@@ -461,7 +461,7 @@
     <string name="AA0582">%s 감지됨</string>
     <string name="AA0596">계정 ID</string>
     <string name="AA0597">복사 완료</string>
-    <string name="AA0598">카메라가 꺼져있습니다</string>
+    <string name="AA0598">프라이버시 모드가 켜져 있습니다.</string>
     <string name="AA0599">피드백 번호</string>
     <string name="AA0600">여러 건의 이벤트</string>
     <string name="AA0601">이벤트 보너스</string>
@@ -508,7 +508,7 @@
     <string name="AA0649">모두 제거</string>
     <string name="AA0650">모두 제거하시겠습니까?</string>
     <string name="AA0651">프리미엄 서비스</string>
-    <string name="AA0652">데이터</string>
+    <string name="AA0652">연결 서비스</string>
     <string name="AA0653">내 주문</string>
     <string name="AA0654">내 쿠폰</string>
     <string name="AA0656">오프라인, 업그레이드 불가</string>
@@ -525,7 +525,7 @@
     <string name="AA0682">동의하지 않고 앱 종료</string>
     <string name="AA0689">다음 작업을 시도한 후 다시 시도하십시오:\n1. 재설정 버튼을 길게 눌러 기기를 재설정하십시오;\n2. 기기가 전원에 연결되어 있는지 확인하십시오;\n3. 기기 안테나가 헐렁한지 확인하십시오;\n4. 현재 4G 신호 통신이 정상인지 확인하십시오.</string>
     <string name="AA0690">카메라가 너무 낮 으면 전기 상태로 업그레이드하십시오 ~</string>
-    <string name="AA0691">Wi-Fi가 아닌 모바일 데이터를 사용하고 있으며 재생 시 데이터 요금이 발생할 수 있습니다</string>
+    <string name="AA0691">현재 Wi-Fi에 연결되어 있지 않습니다. 재생 시 데이터 요금이 발생할 수 있습니다.</string>
     <string name="AA0692">%s 감지됨</string>
     <string name="AA0693">앱이 저장 정보를 사용하려고 합니다</string>
     <string name="AA0705">우선 ipTIME 고객상담전화(1544–8695) 로 상담 후, 요청에 따라 피드백 보내기를 진행하시기 바랍니다.</string>
@@ -550,5 +550,6 @@
     <string name="AA0238">이 기록을 삭제하시겠습니까?</string>
     <string name="AA0239">%s건의 기록을 삭제하시겠습니까?</string>
     <string name="AA0727">로딩중...</string>
+    <string name="AA0728">Content invalid. Please revise and try again.</string>
     <string name="AA2919">아기 울음소리 감지</string>
 </resources>

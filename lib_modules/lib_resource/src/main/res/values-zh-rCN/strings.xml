@@ -78,7 +78,8 @@
     <string name="AA0080">设备连接中...</string>
     <string name="AA0081">设备注册中...</string>
     <string name="AA0082">请确保手机靠近摄像机</string>
-    <string name="AA0084">请尝试以下操作后重试：</string>
+    <string name="AA0084">请尝试以下操作后重试：
+</string>
     <string name="AA0085">1.长按复位键重置设备</string>
     <string name="AA0086">2.请检查路由器是否开启接入限制</string>
     <string name="AA0087">3.尝试重启路由器</string>
@@ -102,7 +103,9 @@
     <string name="AA0121">型号：</string>
     <string name="AA0122">SN号：</string>
     <string name="AA0123">连接设备Wi-Fi</string>
-    <string name="AA0124">1.请将手机连接至摄像机热点：“XT-”开头的Wi-Fi</string>
+    <string name="AA0124">1.请将手机连接至摄像机热点：“XT-”开头的Wi-Fi
+
+</string>
     <string name="AA0125">2.返回APP</string>
     <string name="AA0126">没有找到“XT-”开头的Wi-Fi？</string>
     <string name="AA0127">1.摄像机可能不支持快速联网 (热点连接)，请按照设备语音提示选择连接方式。</string>
@@ -565,5 +568,6 @@
     <string name="AA0238">是否删除此记录？</string>
     <string name="AA0239">是否删除%s个记录？</string>
     <string name="AA0727">加载中…</string>
+    <string name="AA0728">内容不符合规范，请修改后再试</string>
     <string name="AA2919">宝宝哭了</string>
 </resources>

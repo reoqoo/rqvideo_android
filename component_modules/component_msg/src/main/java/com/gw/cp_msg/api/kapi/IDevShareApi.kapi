@@ -1,5 +1,7 @@
 package com.gw.cp_msg.api.kapi
 
+import com.gw_reoqoo.lib_http.RespResult
+
 interface IDevShareApi {
 
     /**
@@ -13,14 +15,16 @@ interface IDevShareApi {
      * 接受通过邀请链接分享的设备
      *
      * @param inviteUrl 邀请链接
+     * @return Success 成功；ServerError(code,msg) 请求失败；LocalError 本地异常
      */
-    suspend fun acceptShareDeviceByUrl(inviteUrl: String): Int
+    suspend fun acceptShareDeviceByUrl(inviteUrl: String): RespResult<Unit>
 
     /**
      * 拒绝通过邀请链接分享的设备
      *
      * @param inviteUrl 邀请链接
+     * @return Success 成功；ServerError(code,msg) 请求失败；LocalError 本地异常
      */
-    suspend fun rejectShareDeviceByUrl(inviteUrl: String): Int
+    suspend fun rejectShareDeviceByUrl(inviteUrl: String): RespResult<Unit>
 
 }

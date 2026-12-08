@@ -2,6 +2,7 @@ package com.gw_reoqoo.component_family.api.interfaces
 
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LiveData
+import com.gw_reoqoo.lib_http.RespResult
 
 /**
  * @Description: - 用户扫码添加别人二维码分享的设备
@@ -40,6 +41,7 @@ interface IShareDeviceApi {
         inviteToken: String,
         deviceId: String,
         sharerName: String?,
+        needCheckProcessed: Boolean = false,
         onClickAccept: () -> Unit,
         onClickReject: (() -> Unit)? = null,
     )
@@ -49,16 +51,16 @@ interface IShareDeviceApi {
      *
      * @param inviteToken 分享token
      * @param deviceId 设备ID
-     * @return 0 成功，其他为错误码
+     * @return Success 成功；ServerError(code,msg) 请求失败；LocalError 本地异常
      */
-    suspend fun acceptShareDevice(inviteToken: String, deviceId: String): Int
+    suspend fun acceptShareDevice(inviteToken: String, deviceId: String): RespResult<Unit>
 
     /**
      * 拒绝通过邀请链接分享的设备
      *
      * @param deviceId 设备ID
      * @param inviteToken 分享token
-     * @return 1 成功，0 失败
+     * @return Success 成功；ServerError(code,msg) 请求失败；LocalError 本地异常
      */
-    suspend fun rejectShareDevice(deviceId: String, inviteToken: String): Int
+    suspend fun rejectShareDevice(deviceId: String, inviteToken: String): RespResult<Unit>
 }

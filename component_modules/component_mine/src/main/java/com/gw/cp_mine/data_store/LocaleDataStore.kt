@@ -49,6 +49,7 @@ class LocaleDataStoreImpl @Inject constructor(
             Language.SYSTEM
         }
         val langName = DataStoreUtils.getData(dataStore, KEY_LANGUAGE_TYPE, defaultLanguage.name)
+        GwellLogUtils.i(TAG, "getCurrentLanguage: langName=$langName")
         val language = try {
             Language.valueOf(langName)
         } catch (e: Exception) {

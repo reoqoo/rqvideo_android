@@ -53,6 +53,7 @@ dependencies {
     implementation(libs.reoqoo.component.upgrade.api)
     implementation(libs.reoqoo.component.iotapi.plugin.opt.api)
     implementation(libs.reoqoo.component.app.setting.api)
+    implementation(libs.reoqoo.component.album.api)
 }
 
 dependencies {

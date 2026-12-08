@@ -190,6 +190,14 @@ class FamilyFragment : ABaseMVVMDBFragment<FamilyFragmentFamilyBinding, FamilyVM
                         )
                 },
             )
+            if (BuildConfig.DEBUG || BuildConfig.DEFAULT_TEST_ENV) {
+                items.add(CommListPopup.CommItem("手动配网") {
+                    ReoqooRouterPath
+                        .ConfigPath
+                        .ACTIVITY_CHOSE_PRODUCT_LIST
+                        .navigation(fragment = null)
+                })
+            }
             CommListPopup(v.context, items).showAsDropDown(v)
         }
 
@@ -620,7 +628,6 @@ class FamilyFragment : ABaseMVVMDBFragment<FamilyFragmentFamilyBinding, FamilyVM
 
                 // 修改密码通知, app退出登录
                 EventTopicType.NOTIFY_USER_PWD_CHANGE -> {
-
                     accountMgrApi.logout()
                 }
 

@@ -38,7 +38,7 @@ class MineFgVM @Inject constructor(
     private var familyModeApi: FamilyModeApi,
     private val upgradeApi: IUpgradeMgrApi,
     private val msgApi: IMsgExternalApi,
-    private val benefitsApi: IBenefitsApi
+    private val benefitsApi: IBenefitsApi,
 ) : ABaseVM() {
 
     companion object {
@@ -118,7 +118,11 @@ class MineFgVM @Inject constructor(
         )
     )
 
-    fun initLMenuList(isNoDevs: Boolean = false) = if (isNoDevs) noDevsItems else menuItems
+    fun initLMenuList(isNoDevs: Boolean = false): List<MenuListEntity> {
+        val items = (if (isNoDevs) noDevsItems else menuItems).toMutableList()
+
+        return items
+    }
 
     fun watchUserInfo(owner: LifecycleOwner) {
         accountApi.watchUserInfo().observe(owner) {

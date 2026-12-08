@@ -79,6 +79,7 @@ object AccountMgrKit {
         appId: String,
         versionName: String
     ): Array<String> {
+        GwellLogUtils.i(TAG, "cid=$cid, appId=$appId, versionName=$versionName")
         return IoTVideoInitializer.p2pAlgorithm.getAnonymousSecureKey(
             AppTagUtils.getAppTagByName(
                 context,

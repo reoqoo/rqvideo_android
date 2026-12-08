@@ -18,6 +18,7 @@ import com.gw.cp_config.api.ProductImgType
 import com.gw_reoqoo.lib_base_architecture.widget.LoadingDialog
 import com.gw_reoqoo.lib_base_architecture.SingleLiveEvent
 import com.gw_reoqoo.lib_http.ResponseNotSuccessException
+import com.gw_reoqoo.lib_http.RespResult
 import com.gw_reoqoo.lib_http.entities.DeviceShareDetail
 import com.gw_reoqoo.lib_http.error.ResponseCode
 import com.tencentcs.iotvideo.http.interceptor.flow.HttpAction
@@ -60,6 +61,11 @@ class ShareDeviceImpl @Inject constructor(
      */
     private val _onScanShareQRCode = SingleLiveEvent<Map<String, String>>()
 
+    /**
+     * 已处理的设备分享消息缓存，key 为 deviceId + inviteCode
+     */
+    private val processedShareMsgCache: MutableSet<String> = mutableSetOf()
+
     private val _onShareHandled = SingleLiveEvent<Unit>()
 
     override val onShareHandled: LiveData<Unit>
@@ -97,6 +103,7 @@ class ShareDeviceImpl @Inject constructor(
      * @param inviteToken 分享token
      * @param deviceId 设备ID
      * @param sharerName 设备主人名称
+     * @param needCheckProcessed 是否校验已处理
      * @param onClickAccept 当点击同意
      */
     override fun showShareDetailDialog(
@@ -104,10 +111,18 @@ class ShareDeviceImpl @Inject constructor(
         inviteToken: String,
         deviceId: String,
         sharerName: String?,
+        needCheckProcessed: Boolean,
         onClickAccept: () -> Unit,
         onClickReject: (() -> Unit)?,
     ) {
         require(owner is Fragment || owner is Activity) { "required owner is fragment or activity" }
+        if (needCheckProcessed && isShareProcessed(deviceId, inviteToken)) {
+            GwellLogUtils.i(
+                TAG,
+                "share message already processed, skip dialog. deviceId=$deviceId, inviteToken=$inviteToken"
+            )
+            return
+        }
         val scope = owner.lifecycleScope
         val context = if (owner is Fragment) {
             owner.context
@@ -161,53 +176,61 @@ class ShareDeviceImpl @Inject constructor(
      *
      * @param inviteToken 分享token
      * @param deviceId 设备ID
-     * @param onClickAccept 当点击同意
      */
-
-    override suspend fun acceptShareDevice(inviteToken: String, deviceId: String): Int {
-        val result = Channel<Int>(1)
+    override suspend fun acceptShareDevice(
+        inviteToken: String,
+        deviceId: String
+    ): RespResult<Unit> {
+        markShareProcessed(deviceId, inviteToken)
+        val result = Channel<RespResult<Unit>>(1)
         userMsgDataSource.acceptDeviceShareFlow(inviteToken, deviceId).collect { action ->
             when (action) {
                 is HttpAction.Loading -> Unit
                 is HttpAction.Fail -> {
-                    val error = getShareError(action.t)
+                    val error = action.t.toShareRespResult()
                     GwellLogUtils.e(TAG, "acceptShareDevice error: $error")
                     result.trySend(error)
                 }
 
                 is HttpAction.Success -> {
-                    result.trySend(0)
+                    result.trySend(RespResult.Success(Unit))
                 }
             }
         }
         return result.receive()
     }
 
-    override suspend fun rejectShareDevice(deviceId: String, inviteToken: String): Int {
-        val result = Channel<Int>(1)
+    override suspend fun rejectShareDevice(
+        deviceId: String,
+        inviteToken: String
+    ): RespResult<Unit> {
+        markShareProcessed(deviceId, inviteToken)
+        val result = Channel<RespResult<Unit>>(1)
         userMsgDataSource.rejectDeviceShare(deviceId, inviteToken).collect { action ->
             when (action) {
                 is HttpAction.Loading -> Unit
                 is HttpAction.Fail -> {
-                    val error = getShareError(action.t)
+                    val error = action.t.toShareRespResult()
                     GwellLogUtils.e(TAG, "rejectShareDevice error: $error")
                     result.trySend(error)
                 }
 
                 is HttpAction.Success -> {
-                    result.trySend(0)
+                    result.trySend(RespResult.Success(Unit))
                 }
             }
         }
         return result.receive()
     }
 
-    private fun getShareError(t: Throwable): Int {
-        return if (t is ResponseNotSuccessException) {
-            val respCode = ResponseCode.getRespCode(t.code)
-            respCode?.code ?: -1
+    /**
+     * 将请求异常转换为带 code、msg 的结果，保证调用方能拿到服务端原始错误信息
+     */
+    private fun Throwable.toShareRespResult(): RespResult<Unit> {
+        return if (this is ResponseNotSuccessException) {
+            RespResult.ServerError(this.code, this.msg)
         } else {
-            -1
+            RespResult.LocalError(this)
         }
     }
 
@@ -237,14 +260,21 @@ class ShareDeviceImpl @Inject constructor(
             content = CustomContent(
                 binding = FamilyDialogDevShareDetailBinding.inflate(layoutInflater),
                 initView = { binding ->
-                    val devName = detail.remarkName ?: configApi.getProductName("${detail.pid}", detail.productModel?: "")
+                    val devName = detail.remarkName ?: configApi.getProductName(
+                        "${detail.pid}",
+                        detail.productModel ?: ""
+                    )
                     binding.tvShareContent.text = context.getString(
                         R.string.AA0164,
                         detail.nickName
                     )
                     binding.tvDevName.text = devName
                     val imgUrl =
-                        configApi.getProductImgUrl_D("${detail.pid}", detail.productModel, ProductImgType.INTRODUCTION)
+                        configApi.getProductImgUrl_D(
+                            "${detail.pid}",
+                            detail.productModel,
+                            ProductImgType.INTRODUCTION
+                        )
                     GwellLogUtils.i(TAG, "imgUrl $imgUrl")
                     binding.ivDevImg.loadUrl(
                         imgUrl
@@ -257,6 +287,7 @@ class ShareDeviceImpl @Inject constructor(
             )
             actions = listOf(
                 CommDialogAction(context.getString(R.string.AA0067), onClick = {
+                    markShareProcessed(deviceId, inviteToken)
                     val flow = userMsgDataSource.rejectDeviceShare(deviceId, inviteToken)
                     scope.launch {
                         flow.collect { action ->
@@ -275,14 +306,21 @@ class ShareDeviceImpl @Inject constructor(
                     }
                 }),
                 CommDialogAction(context.getString(R.string.AA0165), onClick = {
+                    markShareProcessed(deviceId, inviteToken)
                     scope.launch {
                         val loadingDialog = LoadingDialog(context).also {
                             it.visibleLoadTxt(false)
                             it.show()
                         }
                         val result = try {
-                            val devName = detail.remarkName ?: configApi.getProductName("${detail.pid}", detail.productModel ?: "")
-                            GwellLogUtils.i(TAG, "configApi.getProductId(${detail.pid})-> devName $devName")
+                            val devName = detail.remarkName ?: configApi.getProductName(
+                                "${detail.pid}",
+                                detail.productModel ?: ""
+                            )
+                            GwellLogUtils.i(
+                                TAG,
+                                "configApi.getProductId(${detail.pid})-> devName $devName"
+                            )
                             userMsgRepository.acceptDeviceShare(
                                 inviteToken,
                                 devName ?: deviceId
@@ -306,11 +344,15 @@ class ShareDeviceImpl @Inject constructor(
                                                 val isBound = igwIotOpt.isDeviceBound(deviceId)
                                                 GwellLogUtils.i(TAG, "isBound $isBound")
                                                 if (isBound) {
-                                                    val solution = configApi.getProductSolution(detail.pid.toString(), detail.productModel)
+                                                    val solution = configApi.getProductSolution(
+                                                        detail.pid.toString(),
+                                                        detail.productModel
+                                                    )
                                                     igwIotOpt.openHome(deviceId, solution)
                                                 } else {
                                                     context.showCommDialog {
-                                                        content = TextContent(context.getString(R.string.AA0168))
+                                                        content =
+                                                            TextContent(context.getString(R.string.AA0168))
                                                         actions = listOf(
                                                             CommDialogAction(context.getString(R.string.AA0131))
                                                         )
@@ -326,4 +368,30 @@ class ShareDeviceImpl @Inject constructor(
             )
         }
     }
+
+    /**
+     * 生成设备分享的唯一值
+     * @param deviceId 设备ID
+     * @param inviteCode 邀请码
+     */
+    private fun shareMsgKey(deviceId: String, inviteCode: String): String =
+        "$deviceId#$inviteCode"
+
+    /**
+     * 添加处理过的分享
+     * @param deviceId 设备ID
+     * @param inviteCode 邀请码
+     */
+    private fun markShareProcessed(deviceId: String, inviteCode: String) {
+        processedShareMsgCache.add(shareMsgKey(deviceId, inviteCode))
+    }
+
+    /**
+     * 是否已处理
+     * @param deviceId 设备ID
+     * @param inviteCode 邀请码
+     */
+    private fun isShareProcessed(deviceId: String, inviteCode: String): Boolean =
+        processedShareMsgCache.contains(shareMsgKey(deviceId, inviteCode))
+
 }

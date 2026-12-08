@@ -133,7 +133,7 @@ class AppCoreInitTask @Inject constructor() : IInitializeTask {
     lateinit var signApi: IInterfaceSignApi
 
     @Inject
-    lateinit var optApi: IGWIotOpt
+    lateinit var iGWIotOpt: IGWIotOpt
 
     private val scope by lazy {
         MainScope()
@@ -172,7 +172,7 @@ class AppCoreInitTask @Inject constructor() : IInitializeTask {
      * @param application Application 上下文
      */
     private fun initPluginService(application: Application) {
-        pluginManager.register(application)
+        pluginManager.register(application, iGWIotOpt.isCustomCloudRecord())
         pluginManager.setPluginBaseUrl(websiteApi.getPluginHost())
         val waterFileName = "reoqoo_watermask_.png"
         // 给插件设置水印
@@ -379,15 +379,32 @@ class AppCoreInitTask @Inject constructor() : IInitializeTask {
                     ResponseCode.CODE_11049 -> {
                     }
 
+                    // 登出后 token 已清空/失效时仍被触发的设备类请求，
+                    // 以及后台单设备查询被服务端拒绝(非主人/访客)，均非用户主动操作，
+                    // 仅记录日志，不弹提示
+                    ResponseCode.CODE_10007,
+                    ResponseCode.CODE_10030,
+                    ResponseCode.CODE_10905007 -> {
+                        GwellLogUtils.i(TAG, "respCode ${baseResp.code} msg ${baseResp.msg}")
+                    }
+
+                    ResponseCode.CODE_10907009 -> {
+
+                    }
+
                     !in ResponseCode.values() -> {
                         // 未知的错误提示
-                        GwellLogUtils.i(TAG, "respCode ${respCode?.code} msg ${respCode?.msgRes}")
-                        if (!BuildConfig.IS_UPLOAD_PLUGIN_MODE) {
-                            respCode?.code?.let { code ->
-                                toast.show("Request Error respCode %d".format(code))
-                            }
+                        GwellLogUtils.i(TAG, "unknown respCode ${baseResp.code} msg ${baseResp.msg}")
+                        if (BuildConfig.DEBUG) {
+                            val message = baseResp.msg?.trim()
+                            toast.show(
+                                if (!message.isNullOrEmpty()) {
+                                    message
+                                } else {
+                                    "Request Error respCode ${baseResp.code}"
+                                }
+                            )
                         }
-//                        baseResp.msg?.let(toast::show)
                     }
 
                     else -> Unit
@@ -409,19 +426,16 @@ class AppCoreInitTask @Inject constructor() : IInitializeTask {
             var lastTime = System.nanoTime() / 1000000L
             networkErrorFlow.collect {
                 val now = System.nanoTime() / 1000000L
-                if (now - lastTime >= 5 * 1000) {
+                if (now - lastTime >= 1 * 1000) {
                     lastTime = now
-                    // 不是插件才弹出
-                    if (!BuildConfig.IS_UPLOAD_PLUGIN_MODE) {
-                        toast.show(RR.string.AA0573)
-                    }
+                    toast.show(RR.string.AA0573)
                 }
             }
         }
 
         val countryCode = localeApi.getCurrentCountry()
         val versionName = AppConfig.instance.VERSION_NAME
-
+        GwellLogUtils.i(TAG, "accountMgr.init: ${appParamApi.getCid()}")
         accountMgr.init(
             "",
             app.packageName,
@@ -481,7 +495,7 @@ class AppCoreInitTask @Inject constructor() : IInitializeTask {
      * 更新到AccountMgr里作为基础信息
      * @param userInfo IUserInfo?
      */
-    private fun updateAccountMgrBy(userInfo: IUserInfo?) {
+   private fun updateAccountMgrBy(userInfo: IUserInfo?) {
         GwellLogUtils.i(TAG, "updateAccountMgrBy-$userInfo")
         val accessId = userInfo?.accessId
         val accessToken = userInfo?.accessToken
@@ -559,13 +573,13 @@ class AppCoreInitTask @Inject constructor() : IInitializeTask {
     private fun initIotSdk(app: Application) {
         GwellLogUtils.i(TAG, "initIotSdk()")
         ioTSdkInitMgr.initIoTSdk(app, false)
-        optApi.registerYooseeKitNotify()
+        iGWIotOpt.registerYooseeKitNotify()
     }
 
     private fun initPushServer(app: Application) {
         GwellLogUtils.i(TAG, "initPush()")
         pushApi.run {
-            isAutoRegistration(!optApi.disablePushNotification())
+            isAutoRegistration(!iGWIotOpt.disablePushNotification())
             initPushServer()
         }
     }

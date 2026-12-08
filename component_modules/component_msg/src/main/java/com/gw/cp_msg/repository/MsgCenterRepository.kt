@@ -18,6 +18,7 @@ import com.gw_reoqoo.lib_http.entities.AlarmEvent
 import com.gw_reoqoo.lib_http.entities.AppUpgradeEntity
 import com.gwell.loglibs.GwellLogUtils
 import com.jwkj.base_utils.str_utils.GwStringUtils
+import com.reoqoo.component_iotapi_plugin_opt.api.IGWIotOpt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.withContext
@@ -35,7 +36,7 @@ class MsgCenterRepository @Inject constructor(
     private val dataStore: MsgDataStore,
     private val familyModeApi: FamilyModeApi,
     private val accountApi: IAccountApi,
-    private val iPluginManager: IPluginManager
+    private val gwIotOpt: IGWIotOpt
 ) {
 
     companion object {
@@ -178,56 +179,6 @@ class MsgCenterRepository @Inject constructor(
             else -> {
                 // TODO 需要从物模型获取报警类型，放到二期来处理
                 ""
-//                val alarmType = if (IoTDeviceUtils.isIoTDevice(alarmEvent.deviceId.toString())) {
-//                    GwCompoMediator.g().getCompoApi(IotAlarmUtilsApi::class.java)
-//                        ?.getAlarmType(alarmEvent.eventType.toInt())
-//                } else {
-//                    GwCompoMediator.g().getCompoApi(IDevVasAndCloudApi::class.java)
-//                        ?.getGDevEventType(alarmEvent.eventType.toInt())
-//                }
-//                when (alarmType) {
-//                    P2PValue.AlarmType.ALARM_TYPE_ONE_TOUCH_CALL -> {
-//                        GwStringUtils.formatStr(
-//                            AppEnv.APP.resources.getString(R.string.AA2521),
-//                            device?.contactName ?: alarmEvent.deviceId
-//                        )
-//                    }
-//
-//                    P2PValue.AlarmType.ALARM_TYPE_HUMANOID_DETECTION -> {
-//                        GwStringUtils.formatStr(
-//                            AppEnv.APP.resources.getString(R.string.AA2518),
-//                            device?.contactName ?: alarmEvent.deviceId
-//                        )
-//                    }
-//
-//                    P2PValue.AlarmType.ALARM_PET -> {
-//                        GwStringUtils.formatStr(
-//                            AppEnv.APP.resources.getString(R.string.AA2520),
-//                            device?.contactName ?: alarmEvent.deviceId
-//                        )
-//                    }
-//
-//                    P2PValue.AlarmType.ALARM_CAR -> {
-//                        GwStringUtils.formatStr(
-//                            AppEnv.APP.resources.getString(R.string.AA2519),
-//                            device?.contactName ?: alarmEvent.deviceId
-//                        )
-//                    }
-//
-//                    P2PValue.AlarmType.ALARM_TYPE_SMOKE_ALARM -> {
-//                        GwStringUtils.formatStr(
-//                            AppEnv.APP.resources.getString(R.string.AA2670),
-//                            device?.contactName ?: alarmEvent.deviceId
-//                        )
-//                    }
-//
-//                    else -> {
-//                        GwStringUtils.formatStr(
-//                            AppEnv.APP.resources.getString(R.string.AA2517),
-//                            device?.contactName ?: alarmEvent.deviceId
-//                        )
-//                    }
-//                }
             }
         }
     }
@@ -236,11 +187,7 @@ class MsgCenterRepository @Inject constructor(
      * 通过插件的接口查询当前设备的版本号
      */
     private suspend fun getDevVersionForPlugin(devID: String): String? {
-        val version = iPluginManager.queryDevVersion(devID)
-        if (version.isEmpty() || version.keys.first() == ON_FAILURE) {
-            return null
-        }
-        return version.values.first()
+        return gwIotOpt.getIoTProps(devID)?.firmwareVer
     }
 
 }
