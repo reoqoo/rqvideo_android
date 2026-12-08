@@ -80,7 +80,8 @@ class ReoqooApplication : BaseApplication() {
             isHiddenFeedbackEnter = BuildConfig.IS_HIDDEN_FEEDBACK_ENTER,
             soundOnByDefault = BuildConfig.SOUND_ON_BY_DEFAULT,
             BuildConfig.DISABLE_BLE_SCAN_ON_QRCODEPAGE,
-            isCustomCloudRecord = BuildConfig.CUSTOM_CLOUD_RECORD
+            isCustomCloudRecord = BuildConfig.CUSTOM_CLOUD_RECORD,
+            feedbackEmail = ""
         )
         Log.i(TAG, "onCreate: runBlocking. init finish")
         gwIotOpt.initUI(this@ReoqooApplication, MainR.string.appName)
