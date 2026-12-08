@@ -58,11 +58,6 @@ android {
 
     flavorDimensions += "version"
     productFlavors {
-        create("google") { flavor ->
-            dimension = "version"
-            project.ext.flavorConfigs.google.applyToModule(flavor)
-        }
-
         create("iptime") { flavor ->
             dimension = "version"
             // 消费 reoqookit oem 渠道远程 AAR 时回退其 oem 口味变体

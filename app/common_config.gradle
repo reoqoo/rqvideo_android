@@ -13,21 +13,6 @@ project.ext {
     // 包名(APPLICATION_ID)
     APPLICATION_ID = gwGetProperty("APPLICATION_ID", "com.cctv.iptime")
 
-    // 版本号. 注意: google/local这两个渠道的版本号是不一样的
-    //          比如: 国内版打包为780, 国外版打包时为775
-    LOCAL_VERSION_CODE = gwGetIntProperty("LOCAL_VERSION_CODE", 1826)
-    GOOGLE_VERSION_CODE = gwGetIntProperty("GOOGLE_VERSION_CODE", 1826)
-
-    // 版本名 Reoqoo下一个版本 01.05.24
-    VERSION_NAME = gwGetProperty("VERSION_NAME", "01.01.02")
-
-    // 子版本号.
-    //          local渠道包: 每个版本 第一次 打 集成提测包 时, 都 从 "101" 开始; 后继 每一轮打集成提测包 都 增 1.
-    //          google渠道包: 每个版本 第一次 打 集成提测包 时, 都 从 "201" 开始; 后继 每一轮打集成提测包 都 增 1.
-    //          注意一点: 如果 是 某一轮重新提测, 不要 将 这个子版本号 增 1.
-    LOCAL_SUB_VERSION = gwGetProperty("LOCAL_SUB_VERSION", "101")
-    GOOGLE_SUB_VERSION = gwGetProperty("GOOGLE_SUB_VERSION", "201")
-
     // BUILD_NUMBER
     //          如果 是 jenkins 上 打包, 那么 这个值 为 jenkins上这个item的BUILD_NUMBER
     //          如果 是 开发者的pc 上 打包, 那么 这个值 为 当前时间(比如, 当前 是 2022年12月14日 10点32分15秒, 那么 这个值 为 "12141032")

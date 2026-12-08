@@ -35,11 +35,6 @@ android {
 
     flavorDimensions += "version"
     productFlavors {
-
-        create("google") {
-            dimension = "version"
-        }
-
         create("iptime") {
             dimension = "version"
             // 消费 reoqookit oem 渠道远程 AAR 时回退其 oem 口味变体

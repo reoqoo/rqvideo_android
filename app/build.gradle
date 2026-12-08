@@ -41,13 +41,6 @@ android {
     flavorDimensions += "version"
     productFlavors {
 
-        create("google") { flavor ->
-            dimension = "version"
-            project.ext.flavorConfigs.google.applyToApplication(flavor)
-            manifestPlaceholders = [fileProviderAuthority: "${applicationId}"]
-            println("applicationId: ${applicationId}")
-        }
-
         create("iptime") { flavor ->
             dimension = "version"
             // 消费 reoqookit oem 渠道远程 AAR 时回退其 oem 口味变体
@@ -73,7 +66,7 @@ android {
         variant.outputs.configureEach { output ->
             def outputFile = output.outputFile
             if (outputFile != null && outputFile.name.endsWith('.apk')) {
-                if ("local" == flavorNameInLowercase || "google" == flavorNameInLowercase) {
+                if ("local" == flavorNameInLowercase) {
                     // 修改打包后的apk文件名
                     outputFileName = localApkFileName
                 }
